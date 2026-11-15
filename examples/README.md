@@ -148,6 +148,7 @@ Here is a quick overview of the examples available in the RIOT:
 |---------|-------------|
 | [bindist](./advanced/bindist/README.md) | RIOT allows for creating a "binary distribution", which can be used to ship proprietary, compiled objects in a way that makes it possible to re-link them against a freshly compiled RIOT. This application serves as a simple example. |
 | [usbus_minimal](./advanced/usbus_minimal/README.md) | This is a minimalistic example for RIOT's USB stack. |
+| [nrf53_netcore_rng](./advanced/nrf53_netcore_rng/README.md) | The RNG of the nRF5340 network core, for the hwrng of its application core. |
 | [suit_update](./advanced/advanced/suit_update/README.md) | This example shows how to integrate SUIT-compliant firmware updates into a RIOT application. |
 | [thread_duel](./advanced/thread_duel/README.md) | This is a thread duel application to show RIOTs abilities to run multiple-threads concurrently, even if they are neither cooperative nor dividable into different scheduler priorities, by using the optional round-robin scheduler module. |
 | [posix_select](./advanced/posix_select/README.md) | This example is a showcase for RIOT's POSIX select support |

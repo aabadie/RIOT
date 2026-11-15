@@ -13,6 +13,12 @@ ifneq (,$(filter nimble_transport_nrf53_ipc,$(USEMODULE)))
   NETCORE_APP ?= $(RIOTBASE)/examples/networking/ble/nimble/nimble_netcore
 endif
 
+# the hwrng uses the RNG of the network core: the smallest firmware that serves
+# it, when nothing else needs the network core
+ifneq (,$(filter nrf53_ipc_rng,$(USEMODULE)))
+  NETCORE_APP ?= $(RIOTBASE)/examples/advanced/nrf53_netcore_rng
+endif
+
 ifneq (,$(filter nrf53_netcore,$(USEMODULE)))
   ifneq (,$(NETCORE_APP))
     FLASHDEPS += flash-netcore

@@ -23,6 +23,11 @@
 #include "periph/hwrng.h"
 #include "assert.h"
 
+#ifdef CPU_MODEL_NRF5340_NET
+/* the network core of the nRF5340 only has the non-secure name */
+#  define NRF_RNG   NRF_RNG_NS
+#endif
+
 void hwrng_init(void)
 {
     /* enable bias correction */

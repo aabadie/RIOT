@@ -22,4 +22,10 @@ ifneq (,$(filter periph_spi,$(USEMODULE)))
   endif
 endif
 
+# the application core of the nRF5340 has no RNG, it uses the one of the network
+# core, see cpu/nrf53/periph/hwrng.c
+ifeq (nrf5340_app,$(CPU_MODEL))
+  SUBMODULES_NO_SRC += hwrng.c
+endif
+
 include $(RIOTMAKE)/periph.mk

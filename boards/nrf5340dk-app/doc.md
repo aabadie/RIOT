@@ -62,6 +62,11 @@ board, e.g. to flash only the network core:
 make BOARD=nrf5340dk-net -C <path> flash
 ```
 
+The application core has no RNG: `periph_hwrng` gets random bytes from the
+RNG of the network core, served by any RIOT firmware of the network core
+with `nrf53_ipc`. An application that only uses the hwrng uses
+`examples/advanced/nrf53_netcore_rng` as `NETCORE_APP` by default.
+
 NimBLE runs its host on the application core and its controller on the
 network core: a NimBLE application uses
 `examples/networking/ble/nimble/nimble_netcore` as `NETCORE_APP` by default.

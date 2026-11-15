@@ -23,6 +23,8 @@ PROGRAMMER ?= jlink
 
 # on the application core: start the network core instead of keeping it off
 PSEUDOMODULES += nrf53_netcore
+# random bytes of the network core for the hwrng of the application core
+PSEUDOMODULES += nrf53_ipc_rng
 
 include $(RIOTCPU)/nrf5x_common/Makefile.include
 include $(RIOTMAKE)/arch/cortexm.inc.mk

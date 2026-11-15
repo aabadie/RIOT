@@ -21,6 +21,7 @@
 
 #include "cpu.h"
 #include "irq.h"
+#include "modules.h"
 #include "nrf53_ipc.h"
 #include "nrf53_ipc_shm.h"
 
@@ -208,5 +209,8 @@ void isr_ipc(void)
             _cb(_arg);
         }
     }
+#if IS_USED(MODULE_NRF53_IPC_RNG)
+    nrf53_ipc_rng_isr();
+#endif
     cortexm_isr_end();
 }

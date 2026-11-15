@@ -1,6 +1,25 @@
 USEMODULE += nrf53_vectors
 USEMODULE += nrf_shared_serial_irq
 
+# the application core has no RNG: its hwrng is the one of the network core, any
+# RIOT firmware of the network core with nrf53_ipc serves it
+ifneq (,$(filter periph_hwrng,$(USEMODULE)))
+  ifeq (nrf5340_app,$(CPU_MODEL))
+    USEMODULE += nrf53_ipc
+    USEMODULE += nrf53_ipc_rng
+  endif
+endif
+ifneq (,$(filter nrf53_ipc,$(USEMODULE)))
+  ifeq (nrf5340_net,$(CPU_MODEL))
+    USEMODULE += nrf53_ipc_rng
+    USEMODULE += event_thread
+    USEMODULE += auto_init
+    ifeq (,$(filter nimble_controller,$(USEMODULE)))
+      FEATURES_REQUIRED += periph_hwrng
+    endif
+  endif
+endif
+
 # the application core starts the network core and prepares the shared RAM
 ifneq (,$(filter nrf53_ipc,$(USEMODULE)))
   ifeq (nrf5340_app,$(CPU_MODEL))
