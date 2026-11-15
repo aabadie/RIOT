@@ -12,6 +12,10 @@ INCLUDES += -I$(RIOTBOARD)/nrf5340dk-app/include
 ifneq (,$(filter nimble_transport_nrf53_ipc,$(USEMODULE)))
   NETCORE_APP ?= $(RIOTBASE)/examples/networking/ble/nimble/nimble_netcore
 endif
+# the IEEE 802.15.4 radio and its SubMAC run on the network core
+ifneq (,$(filter nrf53_ieee802154_ipc,$(USEMODULE)))
+  NETCORE_APP ?= $(RIOTBASE)/examples/networking/misc/nrf53_ieee802154_netcore
+endif
 
 ifneq (,$(filter nrf53_netcore,$(USEMODULE)))
   ifneq (,$(NETCORE_APP))

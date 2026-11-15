@@ -8,9 +8,37 @@ ifneq (,$(filter nrf53_ipc,$(USEMODULE)))
   endif
 endif
 
-# the IEEE 802.15.4 radio is on the network core
+# the IEEE 802.15.4 radio is on the network core: the application core uses it
+# as a netdev over nrf53_ipc, unless it uses NimBLE, which needs nrf53_ipc too
 ifeq (nrf5340_net,$(CPU_MODEL))
+  ifneq (,$(filter nrf53_ieee802154_ipc_server,$(USEMODULE)))
+    USEMODULE += nrf802154
+    USEMODULE += netdev_ieee802154_submac
+    USEMODULE += nrf53_ipc
+    USEMODULE += core_thread_flags
+  endif
   include $(RIOTCPU)/nrf5x_common/Makefile.nrf802154.dep
+else
+  ifneq (,$(filter netdev_default,$(USEMODULE)))
+    ifeq (,$(filter nimble_%,$(USEMODULE)))
+      USEMODULE += nrf53_ieee802154_ipc
+    endif
+  endif
+  ifneq (,$(filter nrf53_ieee802154_ipc,$(USEMODULE)))
+    USEMODULE += netdev_ieee802154
+    USEMODULE += netdev_new_api
+    USEMODULE += ieee802154
+    USEMODULE += iolist
+    USEMODULE += nrf53_ipc
+    USEMODULE += core_thread_flags
+    USEMODULE += ztimer_msec
+  endif
+endif
+
+ifneq (,$(filter nrf53_ieee802154_ipc,$(USEMODULE)))
+  ifneq (,$(filter nimble_transport_nrf53_ipc,$(USEMODULE)))
+    $(error nrf53_ieee802154_ipc and NimBLE both use nrf53_ipc, use one of them)
+  endif
 endif
 
 ifneq (,$(filter periph_spi,$(USEMODULE)))

@@ -12,8 +12,9 @@ FEATURES_PROVIDED += ble_nimble
 
 # the IEEE 802.15.4 radio of the network core
 ifeq (nrf5340_net,$(CPU_MODEL))
-  FEATURES_PROVIDED += netif
   FEATURES_PROVIDED += radio_nrf802154
 endif
+# the application core has the radio of the network core as a netdev
+FEATURES_PROVIDED += netif
 
 include $(RIOTCPU)/nrf5x_common/Makefile.features

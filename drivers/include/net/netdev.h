@@ -336,6 +336,7 @@ typedef enum {
     NETDEV_LPC1768_ETH,
     NETDEV_GRETH,
     NETDEV_EFM32_ETH,
+    NETDEV_NRF53_IEEE802154_IPC,
     /* add more if needed */
 } netdev_type_t;
 /** @} */

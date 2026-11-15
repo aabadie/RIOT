@@ -15,7 +15,10 @@ The `nrf53_ipc` module exchanges messages with the application core, see
 
 The IEEE 802.15.4 radio is available with the @ref drivers_nrf5x_802154
 driver, and GNRC runs on the network core like on an nRF52840, e.g.
-`examples/networking/gnrc/networking`. The radio gives 0 dBm at most.
+`examples/networking/gnrc/networking`. The radio gives 0 dBm at most. The
+network stack can also run on the application core, with the radio served by
+`examples/networking/misc/nrf53_ieee802154_netcore`, see
+@ref cpu_nrf53_ieee802154_ipc.
 
 ### Flash the board
 

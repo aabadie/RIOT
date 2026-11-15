@@ -65,3 +65,8 @@ make BOARD=nrf5340dk-net -C <path> flash
 NimBLE runs its host on the application core and its controller on the
 network core: a NimBLE application uses
 `examples/networking/ble/nimble/nimble_netcore` as `NETCORE_APP` by default.
+
+The IEEE 802.15.4 radio and its SubMAC run on the network core, GNRC on the
+application core sees them as a netdev (@ref cpu_nrf53_ieee802154_ipc): a
+network application uses `examples/networking/misc/nrf53_ieee802154_netcore`
+as `NETCORE_APP` by default. NimBLE and IEEE 802.15.4 cannot be used together.
