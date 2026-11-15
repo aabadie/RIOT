@@ -10,4 +10,10 @@ FEATURES_PROVIDED += periph_spi_gpio_mode
 # NimBLE: the controller on the network core, the host on the application core
 FEATURES_PROVIDED += ble_nimble
 
+# the IEEE 802.15.4 radio of the network core
+ifeq (nrf5340_net,$(CPU_MODEL))
+  FEATURES_PROVIDED += netif
+  FEATURES_PROVIDED += radio_nrf802154
+endif
+
 include $(RIOTCPU)/nrf5x_common/Makefile.features

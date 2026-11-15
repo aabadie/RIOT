@@ -26,7 +26,8 @@ extern "C" {
 /**
  * @name    Timer configuration
  *
- * TIMER0 is left to the radio stacks.
+ * TIMER0 is left to NimBLE, TIMER_DEV(1) is the timer of the IEEE 802.15.4
+ * radio (NRF802154_TIMER).
  * @{
  */
 static const timer_conf_t timer_config[] = {
@@ -36,9 +37,16 @@ static const timer_conf_t timer_config[] = {
         .bitmode  = TIMER_BITMODE_BITMODE_32Bit,
         .irqn     = TIMER1_IRQn
     },
+    {
+        .dev      = NRF_TIMER2_NS,
+        .channels = 7,
+        .bitmode  = TIMER_BITMODE_BITMODE_32Bit,
+        .irqn     = TIMER2_IRQn
+    },
 };
 
 #define TIMER_0_ISR         isr_timer1 /**< Timer1 IRQ */
+#define TIMER_1_ISR         isr_timer2 /**< Timer2 IRQ */
 
 #define TIMER_NUMOF         ARRAY_SIZE(timer_config) /**< Timer configuration NUMOF */
 /** @} */

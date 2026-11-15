@@ -31,6 +31,13 @@
 #define ED_RSSISCALE        (4U)    /**< RSSI scale for internal HW value */
 #define ED_RSSIOFFS         (-92)   /**< RSSI offset for internal HW value */
 
+#ifdef CPU_MODEL_NRF5340_NET
+/* the network core of the nRF5340: its radio only has the non-secure name,
+ * and gives 0 dBm at most (+3 dBm needs the high voltage mode of VREQCTRL) */
+#  define NRF_RADIO                     NRF_RADIO_NS
+#  define RADIO_TXPOWER_TXPOWER_Max     RADIO_TXPOWER_TXPOWER_0dBm
+#endif
+
 #define TX_POWER_MIN        (-40)                               /* in dBm */
 #define TX_POWER_MAX        ((int)RADIO_TXPOWER_TXPOWER_Max)    /* in dBm */
 

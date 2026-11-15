@@ -13,6 +13,10 @@ runs only when the application of the application core uses the
 The `nrf53_ipc` module exchanges messages with the application core, see
 @ref cpu_nrf53_ipc.
 
+The IEEE 802.15.4 radio is available with the @ref drivers_nrf5x_802154
+driver, and GNRC runs on the network core like on an nRF52840, e.g.
+`examples/networking/gnrc/networking`. The radio gives 0 dBm at most.
+
 ### Flash the board
 
 The board is flashed with J-Link, on the network core of the nRF5340:

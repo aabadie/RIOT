@@ -8,6 +8,11 @@ ifneq (,$(filter nrf53_ipc,$(USEMODULE)))
   endif
 endif
 
+# the IEEE 802.15.4 radio is on the network core
+ifeq (nrf5340_net,$(CPU_MODEL))
+  include $(RIOTCPU)/nrf5x_common/Makefile.nrf802154.dep
+endif
+
 ifneq (,$(filter periph_spi,$(USEMODULE)))
   USEMODULE += periph_spi_gpio_mode
 endif
