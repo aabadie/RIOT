@@ -33,6 +33,18 @@ extern "C" {
 #define CLOCK_LFCLK         (CLOCK_LFCLK_SRC_SRC_LFXO)
 
 /**
+ * @name    ztimer configuration
+ *
+ * Measured at 128 MHz with tests/sys/ztimer_overhead and
+ * tests/sys/ztimer_ondemand_benchmark
+ * @{
+ */
+#define CONFIG_ZTIMER_USEC_ADJUST_SET           (3)
+#define CONFIG_ZTIMER_USEC_ADJUST_SLEEP         (5)
+#define CONFIG_ZTIMER_USEC_ADJUST_CLOCK_START   (2)
+/** @} */
+
+/**
  * @name    LED pin configuration
  *
  * @note    The LEDs on this board are active HIGH
