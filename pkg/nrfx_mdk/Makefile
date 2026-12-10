@@ -17,6 +17,11 @@ PKG_SPARSE_PATHS += $(NRFX_MDK_DIR)/nrf54l/nrf54l15/nrf54l15_global.h
 PKG_SPARSE_PATHS += $(NRFX_MDK_DIR)/nrf54l/nrf54l15/nrf54l15_application.h
 PKG_SPARSE_PATHS += $(NRFX_MDK_DIR)/nrf54l/nrf54l15/nrf54l15_application_peripherals.h
 
+PKG_SPARSE_PATHS += $(NRFX_MDK_DIR)/nrf54l/nrf54lm20b/nrf54lm20b_types.h
+PKG_SPARSE_PATHS += $(NRFX_MDK_DIR)/nrf54l/nrf54lm20b/nrf54lm20b_global.h
+PKG_SPARSE_PATHS += $(NRFX_MDK_DIR)/nrf54l/nrf54lm20b/nrf54lm20b_application.h
+PKG_SPARSE_PATHS += $(NRFX_MDK_DIR)/nrf54l/nrf54lm20b/nrf54lm20b_application_peripherals.h
+
 include $(RIOTBASE)/pkg/pkg.mk
 
 all:
