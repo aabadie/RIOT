@@ -6,4 +6,7 @@ RAM_START_ADDR ?= 0x20000000
 LINKER_SCRIPT ?= cortexm.ld
 
 INCLUDES += -I$(RIOTCPU)/nrf5x_common/include
-INCLUDES += -I$(BINDIR)/pkg-build/nrfx
+# The nRF54L family uses the headers of pkg/nrfx_mdk instead
+ifeq (,$(filter nrf54l,$(CPU_FAM)))
+  INCLUDES += -I$(BINDIR)/pkg-build/nrfx
+endif

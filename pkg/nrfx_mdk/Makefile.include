@@ -1,0 +1,4 @@
+# Using -isystem instead of -I to prevent warnings for the vendor headers
+INCLUDES += -isystem$(PKGDIRBASE)/nrfx_mdk/bsp/stable/mdk/nrf54l
+
+PSEUDOMODULES += nrfx_mdk

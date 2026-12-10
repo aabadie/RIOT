@@ -1,5 +1,8 @@
 USEMODULE += nrf54l_vectors
 
+# vendor headers
+USEPKG += nrfx_mdk
+
 ifneq (,$(filter periph_spi,$(USEMODULE)))
   USEMODULE += periph_spi_gpio_mode
 endif

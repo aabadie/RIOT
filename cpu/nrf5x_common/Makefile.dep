@@ -22,4 +22,7 @@ endif
 # Always fetch the headers by default, can be overriden by selecting
 # USEPKG += nrfx, which implicitly selects USEMODULE += nrfx_full in
 # $(RIOTMAKE)/defaultmodules_deps.inc.mk.
-USEMODULE += nrfx_headers_only
+# The nRF54L family uses the headers of nrfx 4.x instead, see pkg/nrfx_mdk.
+ifeq (,$(filter nrf54l,$(CPU_FAM)))
+  USEMODULE += nrfx_headers_only
+endif
