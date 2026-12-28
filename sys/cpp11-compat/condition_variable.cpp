@@ -24,7 +24,7 @@
 #include "irq.h"
 #include "sched.h"
 #include "thread.h"
-#include "time_units.h"
+#include "timex.h"
 #include "ztimer64.h"
 #include "priority_queue.h"
 
@@ -100,8 +100,7 @@ void condition_variable::wait(unique_lock<mutex>& lock) noexcept {
 cv_status condition_variable::wait_until(unique_lock<mutex>& lock,
                                          const time_point& timeout_time) {
   ztimer64_t timer;
-  uint64_t total_timeout_time_us = timeout_time.microseconds();
-  total_timeout_time_us += timeout_time.seconds() * US_PER_SEC;
+  uint64_t total_timeout_time_us = timex_uint64(timeout_time.native_handle());
 
   ztimer64_set_wakeup_at(ZTIMER64_USEC, &timer, total_timeout_time_us,
                          thread_getpid());
