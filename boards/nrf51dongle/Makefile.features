@@ -1,4 +1,4 @@
-CPU_MODEL = nrf51x22xxab
+CPU_MODEL = nrf51x22xxaa
 
 # Put defined MCU peripherals here (in alphabetical order)
 FEATURES_PROVIDED += periph_uart

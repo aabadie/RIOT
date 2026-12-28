@@ -8,6 +8,6 @@ config BOARD_NRF51DONGLE
     bool
     default y
     select BOARD_COMMON_NRF51
-    select CPU_MODEL_NRF51X22XXAB
+    select CPU_MODEL_NRF51X22XXAA
 
 source "$(RIOTBOARD)/common/nrf51/Kconfig"
