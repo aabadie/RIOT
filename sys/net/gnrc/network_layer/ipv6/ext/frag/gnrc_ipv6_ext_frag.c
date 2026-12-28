@@ -613,7 +613,7 @@ void gnrc_ipv6_ext_frag_rbuf_gc(void)
     uint32_t now = xtimer_now_usec();
     for (unsigned i = 0; i < CONFIG_GNRC_IPV6_EXT_FRAG_RBUF_SIZE; i++) {
         gnrc_ipv6_ext_frag_rbuf_t *rbuf = &_rbuf[i];
-        if ((now - rbuf->arrival) > CONFIG_GNRC_IPV6_EXT_FRAG_RBUF_TIMEOUT_US) {
+        if ((now - rbuf->arrival) >= CONFIG_GNRC_IPV6_EXT_FRAG_RBUF_TIMEOUT_US) {
             gnrc_ipv6_ext_frag_rbuf_del(rbuf);
         }
     }
