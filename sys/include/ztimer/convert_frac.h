@@ -54,7 +54,7 @@ typedef struct {
     /**
      * @brief   Rounding value, will be added to all lower set().
      *
-     * E.g., 1000000/32768== ~30.5. `round` will be set to 30.
+     * E.g., 1000000/32768== ~30.5. `round` will be set to 31.
      */
     uint32_t round;
 } ztimer_convert_frac_t;

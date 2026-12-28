@@ -25,6 +25,7 @@
 #include "frac.h"
 #include "assert.h"
 #include "irq.h"
+#include "macros/math.h"
 #include "ztimer/convert.h"
 #include "ztimer/convert_frac.h"
 
@@ -112,9 +113,10 @@ void ztimer_convert_frac_init(ztimer_convert_frac_t *self,
 #endif
     }
     else {
-        DEBUG("ztimer_convert_frac_init: rounding up val:%" PRIu32 "\n",
-              (uint32_t)(freq_self / freq_lower));
-        self->round = freq_self / freq_lower;
+        /* A timer must never fire early: ztimer_handler() would then believe
+         * that all the timers of this clock expired */
+        self->round = DIV_ROUND_UP(freq_self, freq_lower);
+        DEBUG("ztimer_convert_frac_init: rounding up val:%" PRIu32 "\n", self->round);
         self->super.super.max_value = UINT32_MAX;
     }
 #if MODULE_PM_LAYERED && !MODULE_ZTIMER_ONDEMAND
