@@ -129,7 +129,10 @@ static int _set(netdev_t *netdev, netopt_t opt, const void *value,
         ieee802154_set_panid(submac, value);
         break;
     case NETOPT_CHANNEL:
-        ieee802154_set_channel_number(submac, *((uint16_t *)value));
+        res = ieee802154_set_channel_number(submac, *((uint16_t *)value));
+        if (res < 0) {
+            return res;
+        }
         break;
     case NETOPT_TX_POWER:
         tx_power = *((int16_t *)value);
